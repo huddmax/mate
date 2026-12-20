@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 174">
+ <defs>
+  <linearGradient id="paper" x2=".4" y2="1"><stop stop-color="#fff2ed"/><stop offset="1" stop-color="#ffaab3"/></linearGradient>
+  <linearGradient id="fold" x2="0" y2="1"><stop stop-color="#fff7ef"/><stop offset="1" stop-color="#ffc4c7"/></linearGradient>
+  <radialGradient id="rose" cx=".33" cy=".2" r=".8"><stop stop-color="#ff8791"/><stop offset=".55" stop-color="#f34563"/><stop offset="1" stop-color="#cb254b"/></radialGradient>
+  <filter id="shade" x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dy="6" dx="0" stdDeviation="5" flood-color="#bc4957" flood-opacity=".24"/></filter>
+  <path id="heart" d="M0 16C-4 13-21 2-18-9Q-13-22 0-12Q13-22 18-9C21 2 4 13 0 16" fill="url(#rose)"/>
+  <path id="star" d="M0-12Q1-1 8 0Q1 1 0 12Q-1 1-8 0Q-1-1 0-12" fill="#edb163"/>
+ </defs>
+ <use href="#star" transform="translate(27 88)"/>
+ <use href="#star" transform="translate(204 21) scale(.8)"/>
+ <use href="#star" transform="translate(230 118) scale(.65)"/>
+ <use href="#star" transform="translate(82 22) scale(.5)"/>
+ <use href="#heart" transform="translate(42 44) rotate(-24) scale(.52)"/>
+ <use href="#heart" transform="translate(231 65) rotate(22) scale(.4)"/>
+ <use href="#heart" transform="translate(51 142) rotate(-15) scale(.28)"/>
+ <g transform="rotate(-10 130 90)" filter="url(#shade)" stroke-linejoin="round">
+  <rect x="54" y="39" width="152" height="104" rx="9" fill="url(#paper)" stroke="#ffa4ad"/>
+  <path d="M56 140L125 81Q130 77 135 81L204 140Q202 144 196 144H64Q58 144 56 140Z" fill="url(#fold)" stroke="#f398a3"/>
+  <path d="M55 44Q57 39 64 39H196Q203 39 205 44L138 105Q130 112 122 105Z" fill="url(#fold)" stroke="#ef929d" filter="url(#shade)"/>
+  <path d="M59 45L125 102Q130 106 135 102L201 45" fill="none" stroke="white" stroke-opacity=".7"/>
+  <use href="#heart" transform="translate(130 99) scale(1.18)" filter="url(#shade)"/>
+  <path d="M114 90Q116 84 122 85" stroke="#ffbfbd" stroke-width="3" stroke-linecap="round" fill="none"/>
+ </g>
+</svg>

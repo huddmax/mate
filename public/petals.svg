@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900">
+ <defs>
+  <linearGradient id="a" x2=".5" y2="1"><stop stop-color="#ff98ad"/><stop offset="1" stop-color="#ffdee0"/></linearGradient>
+  <path id="p" fill="url(#a)" d="M0 0Q-14-35 12-38Q20-38 21-32Q38-34 31-21Q24-4 0 0"/>
+  <path id="s" fill="white" d="M0-12Q1-1 8 0Q1 1 0 12Q-1 1-8 0Q-1-1 0-12"/>
+  <filter id="b"><feGaussianBlur stdDeviation="3"/></filter>
+ </defs>
+ <g opacity=".76">
+  <use href="#p" transform="translate(150 142) rotate(40)"/>
+  <use href="#p" transform="translate(350 344) rotate(-65) scale(.55)"/>
+  <use href="#p" transform="translate(236 740) rotate(170) scale(.85)"/>
+  <use href="#p" transform="translate(940 100) rotate(-5) scale(.6)"/>
+  <use href="#p" transform="translate(1178 540) rotate(80) scale(.8)"/>
+  <use href="#p" transform="translate(1020 795) rotate(-85)"/>
+  <g filter="url(#b)">
+   <use href="#p" transform="translate(90 550) rotate(-110) scale(1.5)"/>
+   <use href="#p" transform="translate(1220 200) rotate(175) scale(1.45)"/>
+   <use href="#p" transform="translate(525 820) rotate(30) scale(.8)"/>
+  </g>
+ </g>
+ <use href="#s" x="300" y="196"/><use href="#s" x="165" y="393"/>
+ <use href="#s" x="335" y="650"/><use href="#s" x="730" y="795"/>
+ <use href="#s" x="1050" y="260"/><use href="#s" x="1310" y="408"/>
+ <use href="#s" x="1110" y="690"/><use href="#s" x="552" y="94"/>
+</svg>

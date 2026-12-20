@@ -1,24 +1,57 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+@import "@fontsource/cormorant-garamond/latin-600.css";
+@import "@fontsource/cormorant-garamond/latin-600-italic.css";
+@import "@fontsource/dm-sans/latin-400.css";
+@import "@fontsource/dm-sans/latin-600.css";
+@import "@fontsource/noto-sans-jp/400.css";
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font: 1.0625rem/1.55 "DM Sans", sans-serif;
+  color: #795560;
+  background: radial-gradient(ellipse at 10% 98%, #ffe7d2, transparent 54%),
+    radial-gradient(ellipse at 95% 90%, #eadcfb, transparent 56%),
+    linear-gradient(130deg,#ffd8e1,#fff1ec 50%,#ffdae4);
+}
+
+main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(/petals.svg) center / max(100%, 850px) auto;
+}
+
+.card {
+  padding-block: clamp(2rem,6vh,3.5rem) 2rem;
+  background: #fffcf9f2;
+  box-shadow: 0 24px 70px #9833501a, 0 6px 18px #98335008;
+}
+
+h1, strong {
+  font: 600 clamp(2rem, 9vw, 3.45rem)/1.08 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: -.035em;
+  color: #532638;
+}
+
+em, strong { color: #ce355b; }
+strong { display: block; font-size: clamp(1.5rem, 6vw, 2rem); margin-bottom: .45rem; }
+.message [lang="ja"] { font-family: "Hiragino Sans", "Noto Sans JP", sans-serif; }
+.message [lang="ja"] strong { font: 600 1.1rem/1.6 "Hiragino Sans", "Noto Sans JP", sans-serif; }
+
+button {
+  background: linear-gradient(110deg,#eb5472,#d82f59);
+  box-shadow: 0 9px 22px #dc305939;
+}
+
+.hearts span { position: absolute; bottom: -3rem; color: #e7466d; }
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { animation: appear .65s ease-out; }
+  .hearts span { animation: float 7s linear infinite; }
+}
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+}
+@keyframes float {
+  from { opacity: 0; }
+  30% { opacity: .55; }
+  to { transform: translate(25px,-115vh) rotate(32deg); opacity: 0; }
 }
