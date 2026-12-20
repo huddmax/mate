@@ -1,12 +1,13 @@
 # Mate
 
-Este repositório é a base da aplicação web Mate. A primeira versão contém a página inicial do Next.js com React, App Router, TypeScript estrito, Tailwind CSS e ESLint. Use npm para gerenciar dependências.
+Mate é uma surpresa romântica interativa para Kaho. A aplicação usa Next.js com React, App Router, TypeScript estrito, Tailwind CSS e ESLint. Use npm para gerenciar dependências.
 
 ## Estrutura
 
-- `src/app/page.tsx` define a rota `/`. Crie novas rotas dentro de `src/app/`.
-- `src/app/layout.tsx` define o layout raiz e importa `globals.css`, que carrega o Tailwind e os estilos globais.
-- `public/` contém arquivos estáticos.
+- `src/app/page.tsx` define a rota `/` como componente cliente. O estado local controla três etapas e volta ao início ao recarregar. Crie novas rotas dentro de `src/app/`.
+- `src/app/layout.tsx` define o idioma padrão (`en`) e os metadados (`noindex, nofollow`). Isso não restringe o acesso à página.
+- `src/app/globals.css` carrega o Tailwind, as fontes locais via Fontsource e as animações. Os efeitos de movimento e os confetes de `canvas-confetti` respeitam a preferência por movimento reduzido.
+- `public/` contém a carta (`letter.svg`) e as pétalas de fundo (`petals.svg`). O ícone da página fica em `src/app/icon.svg`.
 - `next.config.ts`, `tsconfig.json` e `eslint.config.mjs` configuram o framework, o compilador e o lint.
 
 ## Comandos na raiz
@@ -17,6 +18,8 @@ Este repositório é a base da aplicação web Mate. A primeira versão contém 
 - `npx next typegen && npx tsc --noEmit` gera os tipos das rotas e verifica o TypeScript.
 - `npm run build` gera a versão de produção e `npm start` a serve localmente.
 - Ainda não há suíte automatizada. Para testar com o servidor ativo, execute `curl -f http://localhost:3000/` em outro terminal e confira a página e as rotas alteradas no navegador.
+
+Para verificar a surpresa no celular e no computador, clique em “Continue” e depois em “I’m ready”. Confira o indicador de progresso, a mensagem em inglês, português brasileiro e japonês e os efeitos de confetes e corações. Repita com movimento reduzido e confira se a mensagem continua legível sem as animações.
 
 Após alterações importantes, execute obrigatoriamente `npm run lint` e `npm run build`. Corrija as falhas e repita as verificações. Informe qualquer impedimento.
 
