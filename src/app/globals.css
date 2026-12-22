@@ -55,3 +55,10 @@ button {
   30% { opacity: .55; }
   to { transform: translate(25px,-115vh) rotate(32deg); opacity: 0; }
 }
+
+.confetti { animation: confettiFade 4s ease-out forwards; }
+
+@keyframes confettiFade {
+  0%, 85% { opacity: 1; }
+  100% { opacity: 0; }
+}

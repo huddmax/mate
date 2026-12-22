@@ -4,6 +4,20 @@ import Image from "next/image";
 import { useState } from "react";
 import Confetti from "react-confetti";
 
+function drawConfetti(this: { shape: number }, ctx: CanvasRenderingContext2D) {
+  if (this.shape === 0) {
+    ctx.beginPath();
+    ctx.moveTo(0, 10);
+    ctx.bezierCurveTo(-21, -4, -7, -15, 0, -6);
+    ctx.bezierCurveTo(7, -15, 21, -4, 0, 10);
+    ctx.fill();
+  } else if (this.shape === 1) {
+    ctx.fillRect(-7, -7, 14, 14);
+  } else {
+    ctx.fillRect(-4, -13, 8, 26);
+  }
+}
+
 function Message() {
   return (
     <div className="message space-y-5 text-balance">
@@ -49,10 +63,15 @@ export default function Home() {
       {showConfetti && (
         <Confetti
           aria-hidden
-          className="motion-reduce:hidden"
+          className="confetti motion-reduce:hidden"
           style={{ position: "fixed", width: "100%", height: "100%", zIndex: 1, pointerEvents: "none" }}
           colors={["#dc365d", "#ff95ab", "#eab458", "#ba98ed", "#ff7569"]}
-          numberOfPieces={145}
+          numberOfPieces={400}
+          drawShape={drawConfetti}
+          tweenDuration={2500}
+          initialVelocityY={{ min: 1, max: 5 }}
+          gravity={0.16}
+          onAnimationEnd={() => setShowConfetti(false)}
           recycle={false}
           onConfettiComplete={() => setShowConfetti(false)}
         />
