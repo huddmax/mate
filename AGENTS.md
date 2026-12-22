@@ -6,7 +6,7 @@ Mate é uma surpresa romântica interativa para Kaho. A aplicação usa Next.js 
 
 - `src/app/page.tsx` define a rota `/` como componente cliente. O estado local controla três etapas e volta ao início ao recarregar. Crie novas rotas dentro de `src/app/`.
 - `src/app/layout.tsx` define o idioma padrão (`en`) e os metadados (`noindex, nofollow`). Isso não restringe o acesso à página.
-- `src/app/globals.css` carrega o Tailwind, as fontes locais via Fontsource e as animações. Os efeitos de movimento e os confetes de `canvas-confetti` respeitam a preferência por movimento reduzido.
+- `src/app/globals.css` carrega o Tailwind, as fontes locais via Fontsource e as animações. Os efeitos de movimento e os confetes de `react-confetti` respeitam a preferência por movimento reduzido.
 - `public/` contém a carta (`letter.svg`) e as pétalas de fundo (`petals.svg`). O ícone da página fica em `src/app/icon.svg`.
 - `next.config.ts`, `tsconfig.json` e `eslint.config.mjs` configuram o framework, o compilador e o lint.
 

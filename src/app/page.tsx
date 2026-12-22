@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import confetti from "canvas-confetti";
+import Confetti from "react-confetti";
 
 function Message() {
   return (
@@ -34,13 +34,11 @@ function FloatingHearts() {
 export default function Home() {
   const [step, setStep] = useState(1);
 
+  const [showConfetti, setShowConfetti] = useState(false);
+
   function advance() {
-    if (step === 2) {
-      void confetti({
-        particleCount: 145, spread: 105, origin: { y: 0.66 },
-        colors: ["#dc365d", "#ff95ab", "#eab458", "#ba98ed", "#ff7569"],
-        disableForReducedMotion: true,
-      });
+    if (step === 2 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setShowConfetti(true);
     }
     setStep(step + 1);
   }
@@ -48,6 +46,17 @@ export default function Home() {
   return (
     <main className="relative isolate grid min-h-dvh place-items-center overflow-hidden px-4 py-6 text-center">
       {step === 3 && <FloatingHearts />}
+      {showConfetti && (
+        <Confetti
+          aria-hidden
+          className="motion-reduce:hidden"
+          style={{ position: "fixed", width: "100%", height: "100%", zIndex: 1, pointerEvents: "none" }}
+          colors={["#dc365d", "#ff95ab", "#eab458", "#ba98ed", "#ff7569"]}
+          numberOfPieces={145}
+          recycle={false}
+          onConfettiComplete={() => setShowConfetti(false)}
+        />
+      )}
       <section aria-live="polite" className="card relative w-full max-w-[570px] rounded-[32px] border border-white px-4 sm:px-10">
         <div key={step} className="reveal">
           <Image src="/letter.svg" alt="" width={260} height={174} priority
